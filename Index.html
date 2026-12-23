@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Money Today</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f1f5f9;
+color:#172033;
+}
+header{
+background:#101c3b;
+color:white;
+padding:22px;
+text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0;color:#cbd5e1}
+nav{
+display:flex;
+justify-content:space-around;
+background:white;
+padding:13px 3px;
+position:sticky;
+top:0;
+box-shadow:0 2px 8px #ddd;
+}
+nav button{
+border:0;
+background:none;
+font-weight:bold;
+color:#172033;
+}
+.container{padding:16px;max-width:600px;margin:auto}
+.card{
+background:white;
+padding:18px;
+border-radius:14px;
+margin-bottom:15px;
+box-shadow:0 3px 12px #0001;
+}
+.balance{
+background:linear-gradient(120deg,#123b91,#1689c9);
+color:white;
+padding:25px;
+border-radius:16px;
+}
+.balance h2{font-size:30px;margin:10px 0}
+button.action{
+background:#1263d6;
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:8px;
+margin:5px 3px;
+}
+input,select{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #ccd3df;
+border-radius:8px;
+}
+.section{display:none}
+.section.active{display:block}
+h3{margin-top:5px}
+.small{color:#64748b;font-size:13px}
+footer{text-align:center;padding:20px;color:#64748b}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💰 Earn Money Today</h1>
+<p>Work • Play • Earn • Grow</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('games')">Games</button>
+<button onclick="show('tasks')">Tasks</button>
+<button onclick="show('wallet')">Wallet</button>
+<button onclick="show('profile')">Profile</button>
+</nav>
+
+<div class="container">
+
+<section id="home" class="section active">
+<div class="balance">
+<p>Your Demo Reward Points</p>
+<h2 id="balance">0 Points</h2>
+<p>Welcome to Earn Money Today!</p>
+</div>
+
+<div class="card">
+<h3>🎯 Daily Tasks</h3>
+<p>Complete available tasks and explore rewards.</p>
+<button class="action" onclick="show('tasks')">Explore Tasks</button>
+</div>
+
+<div class="card">
+<h3>🎮 Games</h3>
+<p>Explore games and available offers.</p>
+<button class="action" onclick="show('games')">Explore Games</button>
+</div>
+
+<div class="card">
+<h3>🤝 Refer & Earn</h3>
+<p>Invite your friends.</p>
+<button class="action" onclick="show('profile')">My Referral</button>
+</div>
+</section>
+
+<section id="games" class="section">
+<div class="card">
+<h3>🎮 Games Zone</h3>
+<p>Game offers will appear here after verified partnerships.</p>
+<p class="small">No guaranteed cash rewards.</p>
+</div>
+<div class="card">
+<h3>📱 App Offers</h3>
+<p>Discover genuine partner app offers.</p>
+</div>
+</section>
+
+<section id="tasks" class="section">
+<div class="card">
+<h3>🎯 Daily Tasks</h3>
+<p>Welcome Task</p>
+<p class="small">Demo task: Explore your new account.</p>
+<button class="action" onclick="completeTask()">Complete Demo Task</button>
+<p id="taskStatus"></p>
+</div>
+</section>
+
+<section id="wallet" class="section">
+<div class="card">
+<h3>💰 My Wallet</h3>
+<h2 id="walletBalance">0 Points</h2>
+<p class="small">Demo points only. Not real money.</p>
+<hr>
+<h3>Payment Information</h3>
+<p>Real deposits and withdrawals are not enabled yet.</p>
+<p>Payment history will be added after secure payment integration.</p>
+</div>
+</section>
+
+<section id="profile" class="section">
+<div class="card">
+<h3>👤 My Profile</h3>
+<input id="name" placeholder="Enter your name">
+<input id="email" type="email" placeholder="Enter your email">
+<button class="action" onclick="saveProfile()">Save Profile</button>
+<p id="profileStatus"></p>
+<hr>
+<h3>Referral Code</h3>
+<p id="referral">EMT2026</p>
+<button class="action" onclick="copyReferral()">Copy Referral Code</button>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>Earn Money Today © 2026</p>
+<p>Demo Version | Safe & Transparent Rewards</p>
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('.section').forEach(s=>{
+s.classList.remove('active');
+});
+document.getElementById(id).classList.add('active');
+}
+
+let points=Number(localStorage.getItem('emt_points')||0);
+
+function updateBalance(){
+document.getElementById('balance').innerText=points+' Points';
+document.getElementById('walletBalance').innerText=points+' Points';
+}
+updateBalance();
+
+function completeTask(){
+if(localStorage.getItem('emt_task_done')){
+document.getElementById('taskStatus').innerText='Demo task already completed.';
+return;
+}
+points+=10;
+localStorage.setItem('emt_points',points);
+localStorage.setItem('emt_task_done','yes');
+updateBalance();
+document.getElementById('taskStatus').innerText='10 Demo Points added!';
+}
+
+function saveProfile(){
+let name=document.getElementById('name').value.trim();
+let email=document.getElementById('email').value.trim();
+
+if(!name||!email){
+alert('Please enter your name and email.');
+return;
+}
+localStorage.setItem('emt_name',name);
+localStorage.setItem('emt_email',email);
+document.getElementById('profileStatus').innerText='Profile saved on this device!';
+}
+
+function copyReferral(){
+let code='EMT2026';
+if(navigator.clipboard){
+navigator.clipboard.writeText(code).then(()=>alert('Referral code copied!'));
+}else{
+alert('Your referral code is '+code);
+}
+}
+
+document.getElementById('name').value=localStorage.getItem('emt_name')||'';
+document.getElementById('email').value=localStorage.getItem('emt_email')||'';
+</script>
+
+</body>
+</html>
